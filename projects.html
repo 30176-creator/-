@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ผลงาน | ณัฐวุฒิ มิ้มโต</title><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-yellow-50 text-stone-800 font-sans">
+<header class="bg-yellow-100/95 sticky top-0 z-40 shadow"><div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+<a href="index.html" class="font-bold text-lg">ณัฐวุฒิ มิ้มโต</a>
+<nav class="flex flex-wrap gap-1 text-sm ml-auto">
+<a href="index.html" class="px-3 py-1 rounded-full hover:bg-yellow-300">หน้าแรก</a>
+<a href="about.html" class="px-3 py-1 rounded-full hover:bg-yellow-300">ประวัติ</a>
+<a href="projects.html" class="px-3 py-1 rounded-full bg-yellow-400 font-semibold">ผลงาน</a>
+<a href="activities.html" class="px-3 py-1 rounded-full hover:bg-yellow-300">กิจกรรม/เกียรติบัตร</a>
+<a href="contact.html" class="px-3 py-1 rounded-full hover:bg-yellow-300">ติดต่อ</a>
+</nav></div></header>
+<main class="max-w-6xl mx-auto px-4 py-10">
+<h1 class="text-3xl font-bold mb-6">ผลงานและโครงงาน</h1>
+<div id="filters" class="flex flex-wrap gap-2 mb-8">
+<button data-f="all" class="f px-5 py-2 rounded-full bg-yellow-400 font-semibold">ทั้งหมด</button>
+<button data-f="academic" class="f px-5 py-2 rounded-full bg-yellow-100 hover:bg-yellow-300">วิชาการ</button>
+<button data-f="creative" class="f px-5 py-2 rounded-full bg-yellow-100 hover:bg-yellow-300">กิจกรรม/สร้างสรรค์</button></div>
+<section id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></section></main>
+<div id="modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+<div class="bg-yellow-50 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-auto relative">
+<button id="close" class="absolute top-3 right-3 bg-white rounded-full w-9 h-9 shadow font-bold">✕</button>
+<img id="mImg" class="aspect-video w-full object-cover rounded-t-2xl" alt=""><div class="p-6"><h2 id="mTitle" class="text-2xl font-bold"></h2><p id="mTag" class="text-amber-600 text-sm mb-3"></p><p id="mDesc" class="leading-relaxed"></p></div></div></div>
+<footer class="bg-yellow-100 mt-16 py-6 text-center text-sm text-stone-600"><nav class="flex flex-wrap justify-center gap-4 mb-2"><a href="index.html">หน้าแรก</a><a href="about.html">ประวัติ</a><a href="projects.html">ผลงาน</a><a href="activities.html">กิจกรรม</a><a href="contact.html">ติดต่อ</a></nav>© 2026 ณัฐวุฒิ มิ้มโต | Student Portfolio (TCAS)</footer>
+<script>
+const P=[
+/* เปลี่ยนเป็นรูปผลงาน 1: images/project1.jpg */
+{c:'academic',t:'ศึกษาวัฒนธรรมญี่ปุ่นในสื่อร่วมสมัย',img:'https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=1000&q=80',d:'โครงงาน IS วิเคราะห์อิทธิพลของวัฒนธรรมญี่ปุ่นต่อวัยรุ่นไทย เก็บแบบสอบถาม 120 คน (ตัวอย่าง — แก้ไขรายละเอียด)'},
+/* เปลี่ยนเป็นรูปผลงาน 2: images/project2.jpg */
+{c:'academic',t:'เปรียบเทียบคำยืมภาษาญี่ปุ่นในภาษาไทย',img:'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1000&q=80',d:'รายงานวิจัยด้านภาษาศาสตร์เบื้องต้น รวบรวมและจัดหมวดคำยืม พร้อมวิเคราะห์ที่มา'},
+/* เปลี่ยนเป็นรูปผลงาน 3: images/project3.jpg */
+{c:'creative',t:'รวมเรื่องสั้นภาษาไทย–ญี่ปุ่น',img:'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1000&q=80',d:'เขียนเรื่องสั้น 5 เรื่อง พร้อมแปลเป็นภาษาญี่ปุ่นเบื้องต้น จัดทำเป็นอีบุ๊ก'},
+/* เปลี่ยนเป็นรูปผลงาน 4: images/project4.jpg */
+{c:'creative',t:'โครงการวัฒนธรรมญี่ปุ่นสัมพันธ์',img:'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1000&q=80',d:'ประธานจัดกิจกรรมแลกเปลี่ยนวัฒนธรรมในโรงเรียน มีผู้เข้าร่วมกว่า 200 คน'},
+/* เปลี่ยนเป็นรูปผลงาน 5: images/project5.jpg */
+{c:'creative',t:'สื่อการเรียนคันจิสำหรับมือใหม่',img:'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1000&q=80',d:'ออกแบบแฟลชการ์ดและอินโฟกราฟิกสอนคันจิพื้นฐาน เผยแพร่ใน Instagram'},
+/* เปลี่ยนเป็นรูปผลงาน 6: images/project6.jpg */
+{c:'academic',t:'สรุปไวยากรณ์ JLPT N3',img:'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1000&q=80',d:'สรุปไวยากรณ์พร้อมตัวอย่างประโยค ใช้ติวเพื่อนในห้องเรียน'}];
+const tag={academic:'วิชาการ',creative:'กิจกรรม/สร้างสรรค์'},g=document.getElementById('grid'),m=document.getElementById('modal');
+function render(f){g.innerHTML='';P.forEach((p,i)=>{if(f!='all'&&p.c!=f)return;
+g.insertAdjacentHTML('beforeend',`<article class="bg-white rounded-2xl shadow overflow-hidden flex flex-col"><img src="${p.img}" alt="${p.t}" class="aspect-video w-full object-cover"><div class="p-4 flex flex-col flex-1"><span class="text-xs text-amber-600">${tag[p.c]}</span><h3 class="font-bold my-1">${p.t}</h3><button onclick="openM(${i})" class="mt-auto bg-yellow-400 hover:bg-yellow-500 rounded-full py-2 text-sm font-semibold">ดูรายละเอียด</button></div></article>`)})}
+function openM(i){const p=P[i];mImg.src=p.img;mImg.alt=p.t;mTitle.textContent=p.t;mTag.textContent=tag[p.c];mDesc.textContent=p.d;m.classList.remove('hidden')}
+close.onclick=()=>m.classList.add('hidden');m.onclick=e=>{if(e.target==m)m.classList.add('hidden')};
+document.querySelectorAll('.f').forEach(b=>b.onclick=()=>{document.querySelectorAll('.f').forEach(x=>x.className='f px-5 py-2 rounded-full bg-yellow-100 hover:bg-yellow-300');b.className='f px-5 py-2 rounded-full bg-yellow-400 font-semibold';render(b.dataset.f)});
+render('all');
+</script></body></html>

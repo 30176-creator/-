@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ติดต่อ | ณัฐวุฒิ มิ้มโต</title><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-yellow-50 text-stone-800 font-sans">
+<header class="bg-yellow-100/95 sticky top-0 z-40 shadow"><div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+<a href="index.html" class="font-bold text-lg">ณัฐวุฒิ มิ้มโต</a>
+<nav class="flex flex-wrap gap-1 text-sm ml-auto">
+<a href="index.html" class="px-3 py-1 rounded-full hover:bg-yellow-300">หน้าแรก</a>
+<a href="about.html" class="px-3 py-1 rounded-full hover:bg-yellow-300">ประวัติ</a>
+<a href="projects.html" class="px-3 py-1 rounded-full hover:bg-yellow-300">ผลงาน</a>
+<a href="activities.html" class="px-3 py-1 rounded-full hover:bg-yellow-300">กิจกรรม/เกียรติบัตร</a>
+<a href="contact.html" class="px-3 py-1 rounded-full bg-yellow-400 font-semibold">ติดต่อ</a>
+</nav></div></header>
+<main class="max-w-6xl mx-auto px-4 py-10">
+<h1 class="text-3xl font-bold mb-8">ติดต่อ</h1>
+<div class="grid md:grid-cols-2 gap-8">
+<section class="bg-white rounded-2xl p-6 shadow space-y-3">
+<p>📧 <b>อีเมล:</b> natthawut@example.com</p><p>📞 <b>โทร:</b> 08x-xxx-xxxx</p><p>💬 <b>Line:</b> @natthawut</p><p>📷 <b>Instagram:</b> @natthawut.portfolio</p>
+<p class="text-xs text-stone-500">(ข้อมูลตัวอย่าง — แก้เป็นของจริง)</p>
+<!-- เปลี่ยนเป็นรูป QR Code Line ของคุณ: images/qrcode.png -->
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://line.me/ti/p/~natthawut" alt="QR Code" class="w-44 aspect-square object-cover rounded-xl border-4 border-yellow-300"></section>
+<form id="f" class="bg-white rounded-2xl p-6 shadow space-y-4">
+<div><label class="block mb-1 font-semibold">ชื่อ</label><input required class="w-full border border-yellow-300 rounded-lg p-2 focus:outline-yellow-500"></div>
+<div><label class="block mb-1 font-semibold">อีเมล</label><input type="email" required class="w-full border border-yellow-300 rounded-lg p-2 focus:outline-yellow-500"></div>
+<div><label class="block mb-1 font-semibold">ข้อความ</label><textarea rows="5" required class="w-full border border-yellow-300 rounded-lg p-2 focus:outline-yellow-500"></textarea></div>
+<button class="bg-yellow-400 hover:bg-yellow-500 px-6 py-2 rounded-full font-semibold">ส่งข้อความ</button><p id="ok" class="hidden text-green-700">ส่งข้อความเรียบร้อยแล้ว ขอบคุณครับ 🙏</p></form></div></main>
+<footer class="bg-yellow-100 mt-16 py-6 text-center text-sm text-stone-600"><nav class="flex flex-wrap justify-center gap-4 mb-2"><a href="index.html">หน้าแรก</a><a href="about.html">ประวัติ</a><a href="projects.html">ผลงาน</a><a href="activities.html">กิจกรรม</a><a href="contact.html">ติดต่อ</a></nav>© 2026 ณัฐวุฒิ มิ้มโต | Student Portfolio (TCAS)</footer>
+<script>f.onsubmit=e=>{e.preventDefault();ok.classList.remove('hidden');f.reset()}</script></body></html>
